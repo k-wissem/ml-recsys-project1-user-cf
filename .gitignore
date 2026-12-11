@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local MovieLens dataset files
+ml-100k/
+*.zip
+*.rar
+*.data
+*.base
+*.test
+u.item
+u.user
