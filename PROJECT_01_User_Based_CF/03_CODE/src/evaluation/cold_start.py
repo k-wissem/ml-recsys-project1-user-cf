@@ -7,7 +7,7 @@ COLD_START_THRESHOLD = 5
 
 def identify_cold_start_users(train_df):
     """
-    Identify users who have fewer than 5 ratings in the training data.
+    Identify users who have fewer than 5 ratings.
     """
     rating_counts = train_df.groupby("user_id").size()
 
@@ -41,3 +41,35 @@ def analyze_cold_start(train_df):
     }
 
     return results, cold_users
+
+
+def analyze_all_splits(data_dir):
+    """
+    Analyze cold-start users in all five official splits.
+    """
+    from src.data.movielens_loader import load_split_sparse
+
+    results = []
+
+    for split in ["u1", "u2", "u3", "u4", "u5"]:
+
+        split_data = load_split_sparse(
+            data_dir=data_dir,
+            split=split
+        )
+
+        train_df = split_data["train_df"]
+
+        analysis, cold_users = analyze_cold_start(train_df)
+
+        results.append({
+            "Split": split,
+            "Total Users": analysis["total_users"],
+            "Cold-Start Users": analysis["cold_start_users"],
+            "Other Users": analysis["other_users"],
+            "Percentage (%)": round(
+                analysis["cold_start_percentage"], 3
+            )
+        })
+
+    return pd.DataFrame(results)
