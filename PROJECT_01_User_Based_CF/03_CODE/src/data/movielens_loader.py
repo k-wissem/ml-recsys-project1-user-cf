@@ -15,6 +15,7 @@ OFFICIAL_SPLITS = ("u1", "u2", "u3", "u4", "u5")
 # Relative paths checked automatically when no custom data_dir is passed.
 # This avoids hardcoding personal machine paths like C:\Users\...
 DEFAULT_DATA_CANDIDATES = (
+    Path("../05_DATASETS/ml-100k"), 
     Path("../../ml-100k"),
     Path("ml-100k"),
     Path("05_DATASETS/ml-100k"),
